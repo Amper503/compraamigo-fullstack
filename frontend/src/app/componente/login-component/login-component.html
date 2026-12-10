@@ -1,0 +1,57 @@
+<div class="login-wrapper">
+  <mat-card class="login-split-card">
+    <div class="left-banner">
+      <img src="images/logo_compraamigo.png" alt="CompraAmigo" class="brand-logo">
+      <div class="banner-text">
+        <h1>Compra con <span class="highlight">propósito</span></h1>
+        <p>Consulta el catálogo y el impacto estimado de tu compra.</p>
+      </div>
+    </div>
+    <div class="right-form">
+      <h2>CompraAmigo</h2>
+      @if (error) { <p role="alert" class="error">{{ error }}</p> }
+      @if (mensaje) { <p role="status" class="aviso">{{ mensaje }}</p> }
+      <mat-tab-group [(selectedIndex)]="tabIndex" dynamicHeight>
+        <mat-tab label="Iniciar sesión">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmitLogin()" class="form-container" novalidate>
+            <mat-form-field appearance="outline">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" formControlName="username" autocomplete="username">
+              <mat-error>Ingresa un correo válido.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Contraseña</mat-label>
+              <input matInput type="password" formControlName="password" autocomplete="current-password">
+              <mat-error>Ingresa tu contraseña.</mat-error>
+            </mat-form-field>
+            <mat-checkbox formControlName="verificarHumano">Confirmo que soy humano</mat-checkbox>
+            @if (loginForm.controls.verificarHumano.touched && loginForm.controls.verificarHumano.invalid) {
+              <mat-error>Marca la casilla para continuar.</mat-error>
+            }
+            <button mat-flat-button type="submit" [disabled]="ocupado">Ingresar</button>
+          </form>
+        </mat-tab>
+        <mat-tab label="Crear cuenta">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmitRegister()" class="form-container" novalidate>
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre completo</mat-label>
+              <input matInput formControlName="nombre" autocomplete="name">
+              <mat-error>Ingresa tu nombre.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" formControlName="username" autocomplete="username">
+              <mat-error>Ingresa un correo válido.</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Contraseña</mat-label>
+              <input matInput type="password" formControlName="password" autocomplete="new-password">
+              <mat-error>Usa al menos 6 caracteres.</mat-error>
+            </mat-form-field>
+            <button mat-flat-button type="submit" [disabled]="ocupado">Crear cuenta de usuario</button>
+          </form>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  </mat-card>
+</div>
